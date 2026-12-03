@@ -14,7 +14,7 @@
       --blue: #62b6ff;
       --gold: #ffd166;
       --text: #f3eff5;
-      --muted: rgba(243, 239, 245, 0.58);
+      --muted: rgba(243, 239, 245, 0.62);
     }
 
     * {
@@ -32,22 +32,29 @@
       overflow: hidden;
       font-family: 'Cormorant Garamond', Georgia, serif;
       user-select: none;
+      -webkit-user-select: none;
     }
 
-    /* Persistent Ambient Starfield Behind All Scenes */
+    /* Persistent Ambient Starfield */
     #ambientCanvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       z-index: 0;
       pointer-events: none;
     }
 
-    /* Intro Overlay (Unlocks Audio + First Reel Lyric Vibe) */
+    /* Intro Overlay */
     #introOverlay {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 100;
       display: flex;
       flex-direction: column;
@@ -55,8 +62,8 @@
       justify-content: center;
       text-align: center;
       padding: 28px;
-      background: radial-gradient(circle at 50% 45%, rgba(98, 182, 255, 0.14), rgba(255, 77, 141, 0.09) 40%, #040408 78%);
-      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      background: radial-gradient(circle at 50% 45%, rgba(98, 182, 255, 0.16), rgba(255, 77, 141, 0.1) 42%, #040408 80%);
+      transition: opacity 0.9s ease, transform 0.9s ease;
     }
 
     #introOverlay.hidden {
@@ -66,25 +73,32 @@
     }
 
     .intro-ring {
-      width: 110px;
-      height: 110px;
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       position: relative;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(98, 182, 255, 0.2), rgba(255, 77, 141, 0.25));
-      box-shadow: 0 0 40px rgba(255, 77, 141, 0.25), inset 0 0 24px rgba(98, 182, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(98, 182, 255, 0.22), rgba(255, 77, 141, 0.25));
+      box-shadow: 0 0 38px rgba(255, 77, 141, 0.25), inset 0 0 22px rgba(98, 182, 255, 0.3);
       animation: pulseOrb 3.6s ease-in-out infinite;
+      pointer-events: none;
     }
 
-    .intro-ring::before, .intro-ring::after {
+    .intro-ring::before,
+    .intro-ring::after {
       content: '';
       position: absolute;
-      inset: -14px;
+      top: -12px;
+      right: -12px;
+      bottom: -12px;
+      left: -12px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.14);
       animation: rippleOut 3.6s ease-out infinite;
+      pointer-events: none;
     }
 
     .intro-ring::after {
@@ -97,12 +111,12 @@
     }
 
     @keyframes rippleOut {
-      0% { transform: scale(0.9); opacity: 0.7; }
-      100% { transform: scale(1.55); opacity: 0; }
+      0% { transform: scale(0.92); opacity: 0.7; }
+      100% { transform: scale(1.5); opacity: 0; }
     }
 
     .intro-quote {
-      font-size: clamp(1.5rem, 4.2vw, 2.5rem);
+      font-size: clamp(1.5rem, 4.4vw, 2.4rem);
       font-style: italic;
       line-height: 1.35;
       max-width: 560px;
@@ -113,59 +127,62 @@
     .intro-sub {
       margin-top: 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     .start-btn {
+      position: relative;
+      z-index: 105;
       margin-top: 34px;
-      padding: 13px 34px;
+      padding: 14px 36px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(10px);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 77, 141, 0.16);
+      color: #ffffff;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.35s ease;
+      touch-action: manipulation;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .start-btn:hover {
-      background: rgba(255, 77, 141, 0.22);
+    .start-btn:hover,
+    .start-btn:active {
+      background: rgba(255, 77, 141, 0.35);
       border-color: var(--pink);
-      box-shadow: 0 0 28px rgba(255, 77, 141, 0.4);
+      box-shadow: 0 0 28px rgba(255, 77, 141, 0.48);
       transform: translateY(-2px);
     }
 
     /* Top Persistent Music Pill */
     .music-pill {
       position: fixed;
-      top: 18px;
-      right: 18px;
+      top: 16px;
+      right: 16px;
       z-index: 60;
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(12, 12, 20, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
+      background: rgba(12, 12, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       cursor: pointer;
+      touch-action: manipulation;
       transition: border-color 0.3s, background 0.3s;
     }
 
     .music-pill:hover {
-      border-color: rgba(255, 77, 141, 0.6);
-      background: rgba(255, 77, 141, 0.12);
+      border-color: rgba(255, 77, 141, 0.65);
+      background: rgba(255, 77, 141, 0.14);
     }
 
     .bars {
@@ -180,7 +197,6 @@
       background: var(--pink);
       border-radius: 2px;
       height: 4px;
-      transition: height 0.2s;
     }
 
     .music-pill.playing .bars span {
@@ -196,94 +212,98 @@
       100% { height: 12px; }
     }
 
-    /* Scenes Wrapper */
+    /* Scenes Stage */
     .stage {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 10;
     }
 
     .scene {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       opacity: 0;
       transform: scale(0.97);
-      filter: blur(8px);
       pointer-events: none;
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.85s ease, transform 0.85s ease;
     }
 
     .scene.active {
       opacity: 1;
       transform: scale(1);
-      filter: blur(0px);
       pointer-events: auto;
     }
 
     .scene canvas {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    /* Overlay Captions Inside Scenes */
+    /* Captions */
     .scene-caption {
       position: absolute;
-      bottom: 104px;
+      bottom: 94px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(90vw, 620px);
+      width: min(92vw, 620px);
       text-align: center;
       pointer-events: none;
       z-index: 15;
     }
 
     .caption-main {
-      font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+      font-size: clamp(1.2rem, 3.2vw, 1.85rem);
       font-style: italic;
-      color: rgba(255, 255, 255, 0.94);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95), 0 0 22px rgba(255, 77, 141, 0.3);
-      transition: opacity 0.6s ease;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95), 0 0 22px rgba(255, 77, 141, 0.35);
     }
 
     .caption-sub {
       margin-top: 6px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.56);
     }
 
-    /* Interactive Trigger for Letter Scene */
+    /* Letter Open Button */
     #openLetterTap {
       position: absolute;
-      bottom: 156px;
-      z-index: 20;
-      padding: 10px 24px;
+      bottom: 162px;
+      z-index: 25;
+      padding: 11px 24px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 77, 141, 0.55);
-      background: rgba(255, 42, 85, 0.14);
-      color: #ffd6e0;
+      border: 1px solid rgba(255, 77, 141, 0.6);
+      background: rgba(255, 42, 85, 0.2);
+      color: #ffe3ec;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all 0.35s ease;
+      touch-action: manipulation;
+      transition: opacity 0.35s ease, transform 0.35s ease, background 0.25s ease;
     }
 
     #openLetterTap:hover {
-      background: rgba(255, 42, 85, 0.3);
+      background: rgba(255, 42, 85, 0.38);
       box-shadow: 0 0 24px rgba(255, 42, 85, 0.45);
     }
 
@@ -293,27 +313,27 @@
       transform: translateY(8px);
     }
 
-    /* Bottom Navigation & Next Button */
+    /* Bottom Navigation Dock */
     .bottom-dock {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 60;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(10, 10, 18, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(14px);
+      background: rgba(10, 10, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 94vw;
     }
 
     .nav-pills {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .nav-dot {
@@ -323,19 +343,18 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       letter-spacing: 0.08em;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      touch-action: manipulation;
+      transition: all 0.25s ease;
       white-space: nowrap;
     }
 
-    .nav-dot:hover {
-      color: #fff;
-    }
+    .nav-dot:hover { color: #fff; }
 
     .nav-dot.active {
-      background: rgba(255, 77, 141, 0.22);
+      background: rgba(255, 77, 141, 0.24);
       color: #fff;
       box-shadow: inset 0 0 0 1px rgba(255, 77, 141, 0.55);
     }
@@ -351,20 +370,20 @@
       padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 0 18px rgba(255, 77, 141, 0.4);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       white-space: nowrap;
     }
 
     .next-btn:hover {
       transform: scale(1.05);
-      box-shadow: 0 0 26px rgba(255, 77, 141, 0.65);
+      box-shadow: 0 0 24px rgba(255, 77, 141, 0.65);
     }
 
     @media (max-width: 600px) {
       .nav-dot span.label { display: none; }
       .nav-dot { padding: 7px 10px; }
-      .bottom-dock { max-width: 94vw; }
     }
   </style>
 </head>
@@ -375,10 +394,10 @@
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Ambient Persistent Starfield -->
+  <!-- Ambient Starfield -->
   <canvas id="ambientCanvas"></canvas>
 
-  <!-- Intro Screen -->
+  <!-- Intro Overlay -->
   <div id="introOverlay">
     <div class="intro-ring">
       <span style="font-size: 1.8rem;">🌙</span>
@@ -387,7 +406,264 @@
       "If I was the moon, would you still look at the stars?"
     </div>
     <div class="intro-sub">Only if you promise to shine forever</div>
-    <button class="start-btn" id="startExperience">Tap to Begin ✨</button>
+    <button type="button" class="start-btn" id="startExperience" onclick="window.beginExperience && window.beginExperience()">
+      Tap to Begin ✨
+    </button>
+  </div>
+
+  <!-- Music Control -->
+  <button type="button" class="music-pill" id="musicPill" title="Toggle Music">
+    <div class="bars"><span></span><span></span><span></span><span></span></div>
+    <span id="musicLabel">Play Song</span>
+  </button>
+
+  <!-- Main Stage -->
+  <div class="stage" id="stage">
+
+    <!-- SCENE 0: Sun & Moon Eclipse -->
+    <section class="scene active" id="scene-0">
+      <canvas id="eclipseCanvas"></canvas>
+      <div class="scene-caption">
+        <div class="caption-main" id="eclipseQuote">If I was the moon, would you still look at the stars?</div>
+        <div class="caption-sub">I · Shine Forever</div>
+      </div>
+    </section>
+
+    <!-- SCENE 1: Special Letter -> ASCII Rose -->
+    <section class="scene" id="scene-1">
+      <canvas id="letterCanvas"></canvas>
+      <button type="button" id="openLetterTap">💌 Tap to Open Letter</button>
+      <div class="scene-caption">
+        <div class="caption-main" id="letterCaption">A sealed letter, written in code, just for you.</div>
+        <div class="caption-sub">II · Special Letter</div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: "I Love You" in 20 Languages Heart -->
+    <section class="scene" id="scene-2">
+      <canvas id="heartCanvas"></canvas>
+      <div class="scene-caption">
+        <div class="caption-main">In every language, in every universe — it's always you.</div>
+        <div class="caption-sub">III · 20 Ways to Say It</div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Coded Pink Stargazer Lilies -->
+    <section class="scene" id="scene-3">
+      <canvas id="lilyCanvas"></canvas>
+      <div class="scene-caption">
+        <div class="caption-main">Who needs flowers… when I can code them for you?</div>
+        <div class="caption-sub">IV · Forever Blooming (Tap anywhere)</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Seamless Scene Switcher -->
+  <div class="bottom-dock">
+    <div class="nav-pills">
+      <button type="button" class="nav-dot active" data-scene="0">I <span class="label">Eclipse</span></button>
+      <button type="button" class="nav-dot" data-scene="1">II <span class="label">Letter</span></button>
+      <button type="button" class="nav-dot" data-scene="2">III <span class="label">Heart</span></button>
+      <button type="button" class="nav-dot" data-scene="3">IV <span class="label">Lilies</span></button>
+    </div>
+    <button type="button" class="next-btn" id="nextSceneBtn">Next →</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         HELPER: HIGH-DPI CANVAS SETUP
+         ============================================================ */
+      let viewW = window.innerWidth || 360;
+      let viewH = window.innerHeight || 640;
+
+      function setupCanvas(canvas) {
+        const ctx = canvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(viewW * dpr));
+        canvas.height = Math.max(1, Math.floor(viewH * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+      }
+
+      /* ============================================================
+         1. AUDIO CONTROLLER (SAFE AGAINST MISSING MP3 / AUTOPLAY)
+         ============================================================ */
+      const bgMusic = document.getElementById('bgMusic');
+      const musicPill = document.getElementById('musicPill');
+      const musicLabel = document.getElementById('musicLabel');
+      const introOverlay = document.getElementById('introOverlay');
+      const startBtn = document.getElementById('startExperience');
+
+      let audioPlaying = false;
+      let usingFallback = false;
+      let fallbackCtx = null;
+      let fallbackGain = null;
+      let hasStarted = false;
+
+      function startFallbackPad() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!fallbackCtx) {
+            fallbackCtx = new AudioCtx();
+            fallbackGain = fallbackCtx.createGain();
+            fallbackGain.gain.value = 0.035;
+            fallbackGain.connect(fallbackCtx.destination);
+            [220, 277.18, 329.63, 415.3].forEach((freq, i) => {
+              const osc = fallbackCtx.createOscillator();
+              osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+              osc.frequency.value = freq;
+              osc.connect(fallbackGain);
+              osc.start();
+            });
+          } else if (fallbackCtx.state === 'suspended') {
+            fallbackCtx.resume();
+          }
+          usingFallback = true;
+          audioPlaying = true;
+          musicPill.classList.add('playing');
+          musicLabel.textContent = 'Ambient On';
+        } catch (err) {
+          musicLabel.textContent = 'Muted';
+        }
+      }
+
+      function playAudio() {
+        try {
+          if (usingFallback) {
+            startFallbackPad();
+            return;
+          }
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+              .then(() => {
+                audioPlaying = true;
+                musicPill.classList.add('playing');
+                musicLabel.textContent = 'Playing';
+              })
+              .catch(() => {
+                startFallbackPad();
+              });
+          } else {
+            audioPlaying = true;
+            musicPill.classList.add('playing');
+            musicLabel.textContent = 'Playing';
+          }
+        } catch (err) {
+          startFallbackPad();
+        }
+      }
+
+      function pauseAudio() {
+        try { bgMusic.pause(); } catch (e) {}
+        try { if (fallbackCtx && fallbackCtx.state === 'running') fallbackCtx.suspend(); } catch (e) {}
+        audioPlaying = false;
+        musicPill.classList.remove('playing');
+        musicLabel.textContent = 'Paused';
+      }
+
+      musicPill.addEventListener('click', () => {
+        if (audioPlaying) pauseAudio();
+        else playAudio();
+      });
+
+      function beginExperience() {
+        if (hasStarted) return;
+        hasStarted = true;
+        introOverlay.classList.add('hidden');
+        setTimeout(() => {
+          introOverlay.style.display = 'none';
+        }, 950);
+        playAudio();
+      }
+
+      window.beginExperience = beginExperience;
+      startBtn.addEventListener('click', beginExperience);
+
+      /* ============================================================
+         2. AMBIENT STARFIELD
+         ============================================================ */
+      const ambCanvas = document.getElementById('ambientCanvas');
+      let ambCtx = setupCanvas(ambCanvas);
+      let ambStars = [];
+
+      function initAmbientStars() {
+        ambStars = Array.from({ length: 120 }, () => ({
+          x: Math.random() * viewW,
+          y: Math.random() * viewH,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random() * Math.PI * 2,
+          s: Math.random() * 0.015 + 0.004,
+          vy: Math.random() * 0.14 + 0.03
+        }));
+      }
+      initAmbientStars();
+
+      function renderAmbient() {
+        ambCtx.clearRect(0, 0, viewW, viewH);
+        for (let i = 0; i < ambStars.length; i++) {
+          const st = ambStars[i];
+          st.a += st.s;
+          st.y -= st.vy;
+          if (st.y < -4) st.y = viewH + 4;
+          const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(st.a));
+          ambCtx.fillStyle = `rgba(235, 238, 255, ${alpha.toFixed(3)})`;
+          ambCtx.beginPath();
+          ambCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ambCtx.fill();
+        }
+      }
+
+      /* ============================================================
+         3. SCENE 0 — SUN & MOON ASCII ECLIPSE
+         ============================================================ */
+      const ecCanvas = document.getElementById('eclipseCanvas');
+      let ecCtx = setupCanvas(ecCanvas);
+      const eclipseQuote = document.getElementById('eclipseQuote');
+      const asciiRamp = ' .,:;irsXA253hMHGS#9B&@';
+      let ecTime = 0;
+
+      const ecBgStars = Array.from({ length: 44 }, () => ({
+        rx: Math.random(),
+        ry: Math.random(),
+        glyph: Math.random() > 0.5 ? '+' : (Math.random() > 0.5 ? '*' : '.'),
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function drawAsciiSphere(cx, cy, radius, rCol, gCol, bCol, lightDirX, t) {
+        const stepX = Math.max(8, Math.floor(radius / 11));
+        const stepY = Math.max(11, Math.floor(radius / 8.5));
+        ecCtx.font = `600 ${stepY}px "JetBrains Mono", monospace`;
+        ecCtx.textAlign = 'center';
+        ecCtx.textBaseline = 'middle';
+
+        for (let dy = -radius; dy <= radius; dy += stepY) {
+          for (let dx = -radius; dx <= radius; dx += stepX) {
+            if (dx * dx + dy * dy <= radius * radius) {
+              const nx = dx / radius;
+              const ny = dy / radius;
+              const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+              const shade = Math.max(0.15, nx * lightDirX + ny * -0.25 + nz * 0.85);
+              const shimmer = 0.07 * Math.sin(t * 3 + dx * 0.06 + dy * 0.06);
+              const val = Math.min(0.99, Math.max(0.05, shade + shimmer));
+              const char = asciiRamp[Math.floor(val * (asciiRamp.length - 1))];
+              ecCtx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${(0.35 + val * 0.65).toFixed(2)})`;
+              ecCtx.fillText(char, cx + dx, cy + dy);
+            }
+          }
+        }
+      }
+
+      function renderEclipse() {
+        ecTime += 0.015;
+        ecCtx.clearRect(0, 0, viewW, viewH);
+
+        ecCtx.font = '13px "JetBrainsid="startExperience">Tap to Begin ✨</button>
   </div>
 
   <!-- Music Control -->
