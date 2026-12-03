@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shine Forever ✨</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@300;400;600&display=swap');
+
+    :root {
+      --bg: #040408;
+      --pink: #ff4d8d;
+      --crimson: #ff2a55;
+      --blue: #62b6ff;
+      --gold: #ffd166;
+      --text: #f3eff5;
+      --muted: rgba(243, 239, 245, 0.58);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      user-select: none;
+    }
+
+    /* Persistent Ambient Starfield Behind All Scenes */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Intro Overlay (Unlocks Audio + First Reel Lyric Vibe) */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background: radial-gradient(circle at 50% 45%, rgba(98, 182, 255, 0.14), rgba(255, 77, 141, 0.09) 40%, #040408 78%);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #introOverlay.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .intro-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin-bottom: 28px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(98, 182, 255, 0.2), rgba(255, 77, 141, 0.25));
+      box-shadow: 0 0 40px rgba(255, 77, 141, 0.25), inset 0 0 24px rgba(98, 182, 255, 0.3);
+      animation: pulseOrb 3.6s ease-in-out infinite;
+    }
+
+    .intro-ring::before, .intro-ring::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      animation: rippleOut 3.6s ease-out infinite;
+    }
+
+    .intro-ring::after {
+      animation-delay: 1.8s;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    .intro-quote {
+      font-size: clamp(1.5rem, 4.2vw, 2.5rem);
+      font-style: italic;
+      line-height: 1.35;
+      max-width: 560px;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 24px rgba(255, 77, 141, 0.35);
+    }
+
+    .intro-sub {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .start-btn {
+      margin-top: 34px;
+      padding: 13px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .start-btn:hover {
+      background: rgba(255, 77, 141, 0.22);
+      border-color: var(--pink);
+      box-shadow: 0 0 28px rgba(255, 77, 141, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Top Persistent Music Pill */
+    .music-pill {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(12, 12, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .music-pill:hover {
+      border-color: rgba(255, 77, 141, 0.6);
+      background: rgba(255, 77, 141, 0.12);
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .bars span {
+      width: 2px;
+      background: var(--pink);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s;
+    }
+
+    .music-pill.playing .bars span {
+      animation: eq 0.9s ease-in-out infinite alternate;
+    }
+
+    .music-pill.playing .bars span:nth-child(2) { animation-delay: 0.2s; }
+    .music-pill.playing .bars span:nth-child(3) { animation-delay: 0.45s; }
+    .music-pill.playing .bars span:nth-child(4) { animation-delay: 0.15s; }
+
+    @keyframes eq {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    /* Scenes Wrapper */
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.97);
+      filter: blur(8px);
+      pointer-events: none;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+      pointer-events: auto;
+    }
+
+    .scene canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Overlay Captions Inside Scenes */
+    .scene-caption {
+      position: absolute;
+      bottom: 104px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(90vw, 620px);
+      text-align: center;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .caption-main {
+      font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95), 0 0 22px rgba(255, 77, 141, 0.3);
+      transition: opacity 0.6s ease;
+    }
+
+    .caption-sub {
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Interactive Trigger for Letter Scene */
+    #openLetterTap {
+      position: absolute;
+      bottom: 156px;
+      z-index: 20;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 77, 141, 0.55);
+      background: rgba(255, 42, 85, 0.14);
+      color: #ffd6e0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.35s ease;
+    }
+
+    #openLetterTap:hover {
+      background: rgba(255, 42, 85, 0.3);
+      box-shadow: 0 0 24px rgba(255, 42, 85, 0.45);
+    }
+
+    #openLetterTap.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    /* Bottom Navigation & Next Button */
+    .bottom-dock {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(10, 10, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-dot {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-dot:hover {
+      color: #fff;
+    }
+
+    .nav-dot.active {
+      background: rgba(255, 77, 141, 0.22);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 77, 141, 0.55);
+    }
+
+    .next-btn {
+      border: none;
+      background: linear-gradient(135deg, #ff4d8d, #c9184a);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255, 77, 141, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 26px rgba(255, 77, 141, 0.65);
+    }
+
+    @media (max-width: 600px) {
+      .nav-dot span.label { display: none; }
+      .nav-dot { padding: 7px 10px; }
+      .bottom-dock { max-width: 94vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Persistent Audio (Place song.mp3 in the same folder) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Ambient Persistent Starfield -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Intro Screen -->
+  <div id="introOverlay">
+    <div class="intro-ring">
+      <span style="font-size: 1.8rem;">🌙</span>
+    </div>
+    <div class="intro-quote">
+      "If I was the moon, would you still look at the stars?"
+    </div>
+    <div class="intro-sub">Only if you promise to shine forever</div>
+    <button class="start-btn" id="startExperience">Tap to Begin ✨</button>
+  </div>
+
+  <!-- Music Control -->
+  <button class="music-pill" id="musicPill" title="Toggle Music">
+    <div class="bars"><span></span><span></span><span></span><span></span></div>
+    <span id="musicLabel">Play Song</span>
+  </button>
+
+  <!-- Main Stage -->
+  <div class="stage">
+
+    <!-- SCENE 0: Sun & Moon Eclipse ("shine forever") -->
+    <section class="scene active" id="scene-0">
+      <canvas id="eclipseCanvas"></canvas>
+      <div class="scene-caption">
+        <div class="caption-main" id="eclipseQuote">If I was the moon, would you still look at the stars?</div>
+        <div class="caption-sub">I · Shine Forever</div>
+      </div>
+    </section>
+
+    <!-- SCENE 1: Special Letter -> ASCII Rose -->
+    <section class="scene" id="scene-1">
+      <canvas id="letterCanvas"></canvas>
+      <button id="openLetterTap">💌 Tap to Open Letter</button>
+      <div class="scene-caption">
+        <div class="caption-main" id="letterCaption">A sealed letter, written in code, just for you.</div>
+        <div class="caption-sub">II · Special Letter</div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: "I Love You" in 20 Languages Heart -->
+    <section class="scene" id="scene-2">
+      <canvas id="heartCanvas"></canvas>
+      <div class="scene-caption">
+        <div class="caption-main">In every language, in every universe — it's always you.</div>
+        <div class="caption-sub">III · 20 Ways to Say It</div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Coded Pink Stargazer Lilies (Grand Finale) -->
+    <section class="scene" id="scene-3">
+      <canvas id="lilyCanvas"></canvas>
+      <div class="scene-caption">
+        <div class="caption-main">Who needs flowers… when I can code them for you?</div>
+        <div class="caption-sub">IV · Forever Blooming</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Seamless Scene Switcher -->
+  <div class="bottom-dock">
+    <div class="nav-pills">
+      <button class="nav-dot active" data-scene="0">I <span class="label">Eclipse</span></button>
+      <button class="nav-dot" data-scene="1">II <span class="label">Letter</span></button>
+      <button class="nav-dot" data-scene="2">III <span class="label">Heart</span></button>
+      <button class="nav-dot" data-scene="3">IV <span class="label">Lilies</span></button>
+    </div>
+    <button class="next-btn" id="nextSceneBtn">Next →</button>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. PERSISTENT AUDIO + AMBIENT FALLBACK SYNTH
+       ============================================================ */
+    const bgMusic = document.getElementById('bgMusic');
+    const musicPill = document.getElementById('musicPill');
+    const musicLabel = document.getElementById('musicLabel');
+    let audioPlaying = false;
+    let fallbackCtx = null, fallbackGain = null;
+
+    function startFallbackPad() {
+      // Gentle dreamy chord pad if song.mp3 isn't present yet
+      if (fallbackCtx) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      fallbackCtx = new AudioCtx();
+      fallbackGain = fallbackCtx.createGain();
+      fallbackGain.gain.value = 0.04;
+      fallbackGain.connect(fallbackCtx.destination);
+      [220, 277.18, 329.63, 415.3].forEach((freq, i) => {
+        const osc = fallbackCtx.createOscillator();
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = freq;
+        osc.connect(fallbackGain);
+        osc.start();
+      });
+    }
+
+    function playAudio() {
+      bgMusic.play().then(() => {
+        audioPlaying = true;
+        musicPill.classList.add('playing');
+        musicLabel.textContent = 'Playing';
+      }).catch(() => {
+        startFallbackPad();
+        if (fallbackCtx && fallbackCtx.state === 'suspended') fallbackCtx.resume();
+        audioPlaying = true;
+        musicPill.classList.add('playing');
+        musicLabel.textContent = 'Ambient On';
+      });
+    }
+
+    function pauseAudio() {
+      bgMusic.pause();
+      if (fallbackCtx) fallbackCtx.suspend();
+      audioPlaying = false;
+      musicPill.classList.remove('playing');
+      musicLabel.textContent = 'Paused';
+    }
+
+    musicPill.addEventListener('click', () => audioPlaying ? pauseAudio() : playAudio());
+
+    document.getElementById('startExperience').addEventListener('click', () => {
+      document.getElementById('introOverlay').classList.add('hidden');
+      playAudio();
+    });
+
+    /* ============================================================
+       2. PERSISTENT AMBIENT STARFIELD (BLENDS ALL SCENES TOGETHER)
+       ============================================================ */
+    const ambCanvas = document.getElementById('ambientCanvas');
+    const ambCtx = ambCanvas.getContext('2d');
+    let ambStars = [];
+
+    function resizeAmbient() {
+      ambCanvas.width = window.innerWidth;
+      ambCanvas.height = window.innerHeight;
+      ambStars = Array.from({ length: 130 }, () => ({
+        x: Math.random() * ambCanvas.width,
+        y: Math.random() * ambCanvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        a: Math.random(),
+        s: Math.random() * 0.015 + 0.004,
+        vy: Math.random() * 0.14 + 0.03
+      }));
+    }
+    resizeAmbient();
+
+    function drawAmbient() {
+      ambCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
+      for (const st of ambStars) {
+        st.a += st.s;
+        st.y -= st.vy;
+        if (st.y < -5) st.y = ambCanvas.height + 5;
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(st.a));
+        ambCtx.fillStyle = `rgba(235, 238, 255, ${alpha})`;
+        ambCtx.beginPath();
+        ambCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ambCtx.fill();
+      }
+      requestAnimationFrame(drawAmbient);
+    }
+    drawAmbient();
+
+    /* ============================================================
+       3. SCENE NAVIGATION CONTROLLER
+       ============================================================ */
+    let currentScene = 0;
+    const totalScenes = 4;
+    const scenes = document.querySelectorAll('.scene');
+    const navDots = document.querySelectorAll('.nav-dot');
+    const nextBtn = document.getElementById('nextSceneBtn');
+
+    function goToScene(index) {
+      currentScene = (index + totalScenes) % totalScenes;
+      scenes.forEach((s, i) => s.classList.toggle('active', i === currentScene));
+      navDots.forEach((d, i) => d.classList.toggle('active', i === currentScene));
+      nextBtn.textContent = currentScene === totalScenes - 1 ? 'Replay ↺' : 'Next →';
+
+      if (currentScene === 1) resetLetterScene();
+      if (currentScene === 2) resetHeartScene();
+      if (currentScene === 3) resetLilyScene();
+    }
+
+    navDots.forEach(dot => dot.addEventListener('click', () => goToScene(Number(dot.dataset.scene))));
+    nextBtn.addEventListener('click', () => goToScene(currentScene + 1));
+
+    /* ============================================================
+       4. SCENE 0: SUN & MOON ASCII ECLIPSE ("shine forever")
+       ============================================================ */
+    const ecCanvas = document.getElementById('eclipseCanvas');
+    const ecCtx = ecCanvas.getContext('2d');
+    const eclipseQuote = document.getElementById('eclipseQuote');
+    const asciiRamp = ' .,:;irsXA253hMHGS#9B&@';
+
+    function resizeEclipse() {
+      ecCanvas.width = window.innerWidth;
+      ecCanvas.height = window.innerHeight;
+    }
+    resizeEclipse();
+
+    let ecTime = 0;
+    const ecBgStars = Array.from({ length: 48 }, () => ({
+      rx: Math.random(),
+      ry: Math.random(),
+      glyph: Math.random() > 0.5 ? '+' : (Math.random() > 0.5 ? '*' : '.'),
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function drawAsciiSphere(cx, cy, radius, rCol, gCol, bCol, lightDirX, time) {
+      const stepX = Math.max(8, Math.floor(radius / 12));
+      const stepY = Math.max(11, Math.floor(radius / 9));
+      ecCtx.font = `600 ${stepY}px "JetBrains Mono", monospace`;
+      ecCtx.textAlign = 'center';
+      ecCtx.textBaseline = 'middle';
+
+      for (let dy = -radius; dy <= radius; dy += stepY) {
+        for (let dx = -radius; dx <= radius; dx += stepX) {
+          const dist2 = dx * dx + dy * dy;
+          if (dist2 <= radius * radius) {
+            const nx = dx / radius;
+            const ny = dy / radius;
+            const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+            const shade = Math.max(0.15, nx * lightDirX + ny * -0.25 + nz * 0.85);
+            const shimmer = 0.08 * Math.sin(time * 3 + dx * 0.06 + dy * 0.06);
+            const val = Math.min(0.99, Math.max(0.05, shade + shimmer));
+            const char = asciiRamp[Math.floor(val * (asciiRamp.length - 1))];
+            ecCtx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${0.35 + val * 0.65})`;
+            ecCtx.fillText(char, cx + dx, cy + dy);
+          }
+        }
+      }
+    }
+
+    function animateEclipse() {
+      if (currentScene === 0) {
+        ecTime += 0.015;
+        ecCtx.clearRect(0, 0, ecCanvas.width, ecCanvas.height);
+
+        // Twinkling ASCII stars
+        ecCtx.font = '13px "JetBrains Mono", monospace';
+        for (const s of ecBgStars) {
+          const a = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(ecTime * 2 + s.phase));
+          ecCtx.fillStyle = `rgba(210, 225, 255, ${a})`;
+          ecCtx.fillText(s.glyph, s.rx * ecCanvas.width, s.ry * ecCanvas.height);
+        }
+
+        const cx = ecCanvas.width / 2;
+        const cy = ecCanvas.height * 0.45;
+        const r = Math.min(ecCanvas.width, ecCanvas.height) * 0.16;
+        const sep = (0.5 + 0.5 * Math.cos(ecTime * 0.75)) * (r * 1.45);
+
+        // Soft glow behind eclipse
+        const eclipseIntensity = 1 - sep / (r * 1.45);
+        if (eclipseIntensity > 0.35) {
+          const grad = ecCtx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 2.1);
+          grad.addColorStop(0, `rgba(190, 170, 255, ${eclipseIntensity * 0.28})`);
+          grad.addColorStop(0.5, `rgba(98, 182, 255, ${eclipseIntensity * 0.14})`);
+          grad.addColorStop(1
